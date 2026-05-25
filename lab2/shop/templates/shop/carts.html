@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзины — лаб. 2</title>
+    <style>
+        body { font-family: Georgia, serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        h1 { border-bottom: 2px solid #4a6fa5; padding-bottom: 0.3rem; color: #4a6fa5; }
+        .cart { border: 1px solid #b0c4de; padding: 1rem; margin-bottom: 1rem; background: #f8fafc; }
+        .cart h2 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #333; }
+        .meta { color: #555; font-size: 0.9rem; }
+        .status { background: #dbeafe; padding: 0.15rem 0.4rem; border-radius: 3px; }
+        ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+        .empty { color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Список корзин</h1>
+
+    {% for cart in carts %}
+    <div class="cart">
+        <h2>Корзина №{{ cart.id }}</h2>
+        <p class="meta">
+            Покупатель: <strong>{{ cart.buyer.name }}</strong> ({{ cart.buyer.email }})<br>
+            Дата создания: {{ cart.created_at|date:"d.m.Y H:i" }}<br>
+            Статус: <span class="status">{{ cart.status }}</span>
+        </p>
+        <p>Товары:</p>
+        {% if cart.products.all %}
+        <ul>
+            {% for product in cart.products.all %}
+            <li>{{ product.name }} — {{ product.price }} ₽</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">Товаров нет</p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p class="empty">Корзин пока нет</p>
+    {% endfor %}
+</body>
+</html>
